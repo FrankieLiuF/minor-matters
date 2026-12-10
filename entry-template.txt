@@ -1,0 +1,13 @@
+<details class="issue" open id="unique-short-title">
+<summary class="spread text-only"><span class="headline"><span class="issue-no">02 / 栏目 Category</span><strong>中文标题</strong><em lang="en">English title</em><span class="indicator" aria-hidden="true"></span></span></summary>
+<div class="copy">
+  <div><h2 class="language">中文</h2><p>中文第一段</p><p>中文第二段</p></div>
+  <div lang="en"><h2 class="language">English</h2><p>First paragraph.</p><p>Second paragraph.</p></div>
+</div>
+<section class="sources">
+  <h2 class="language">参考来源 / Sources</h2>
+  <ul>
+    <li><a href="https://example.org/" target="_blank" rel="noopener noreferrer">来源名称 · 文章标题</a></li>
+  </ul>
+</section>
+</details>
