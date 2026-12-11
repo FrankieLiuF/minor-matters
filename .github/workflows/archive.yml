@@ -17,6 +17,8 @@ permissions: {}
 jobs:
   build:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_name: github-pages-${{ github.run_attempt }}
     permissions:
       contents: write
     steps:
@@ -44,6 +46,7 @@ jobs:
         run: python3 scripts/build_archive.py "$RUNNER_TEMP/journal-data/daily" "$RUNNER_TEMP/journal-site"
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: ${{ runner.temp }}/journal-site
 
   deploy:
@@ -58,3 +61,5 @@ jobs:
     steps:
       - id: publish
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build.outputs.artifact_name }}
