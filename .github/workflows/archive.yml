@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   schedule:
+    - cron: '30 12 * * *'
+      timezone: 'Europe/London'
     - cron: '17 6 * * *'
   workflow_dispatch:
 
