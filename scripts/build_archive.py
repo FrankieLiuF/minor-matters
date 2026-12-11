@@ -1,5 +1,6 @@
 """Build the homepage and a static, date-addressable journal archive."""
 import argparse
+from dataclasses import dataclass
 from datetime import date
 from html import escape
 from html.parser import HTMLParser
@@ -14,6 +15,19 @@ START = '<!-- latest-issue:start -->'
 END = '<!-- latest-issue:end -->'
 
 
+@dataclass
+class Issue:
+    day: str
+    zh: str
+    en: str
+    html: str
+    cover: str
+
+    @property
+    def url(self):
+        return f'{ARCHIVE}{self.day}.html'
+
+
 class Headline(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -21,11 +35,14 @@ class Headline(HTMLParser):
         self.names = {'strong': [], 'em': []}
         self.in_summary = False
         self.issue_found = False
+        self.cover = ''
 
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag == 'details' and 'issue' in attrs.get('class', '').split():
             self.issue_found = True
+        if tag == 'img' and not self.cover:
+            self.cover = attrs.get('src', '')
         if tag == 'summary':
             self.in_summary = not any(self.names.values())
         elif self.in_summary and tag in self.names:
@@ -55,7 +72,45 @@ def read_issue(path):
     # The newest issue and individual permalink always start expanded.
     html = re.sub(r'<details\b([^>]*)>', lambda m: m[0] if re.search(r'\sopen(?:\s|=|$)', m[1])
                   else '<details open' + m[1] + '>', html, count=1)
-    return day.isoformat(), escape(zh), escape(en), html
+    return Issue(day.isoformat(), escape(zh), escape(en), html, escape(title.cover))
+
+
+def listing(issues):
+    rows = []
+    for issue in issues:
+        thumbnail = ''
+        if issue.cover:
+            thumbnail = f'<img loading="lazy" alt="" src="{issue.cover}" referrerpolicy="no-referrer">'
+        rows.append(
+            f'<li><a href="{issue.url}">'
+            f'<time datetime="{issue.day}">{issue.day}</time>'
+            f'<span>{issue.zh}<small lang="en">{issue.en}</small></span>'
+            f'{thumbnail}</a></li>'
+        )
+    return '<ul class="issue-list">' + ''.join(rows) + '</ul>'
+
+
+def archive_index(issues):
+    sections = []
+    for month, group in groupby(issues, key=lambda issue: issue.day[:7]):
+        year, number = month.split('-')
+        sections.append(
+            f'<section class="month"><h3>{year} 年 {int(number)} 月</h3>'
+            f'{listing(group)}</section>'
+        )
+    return ''.join(sections)
+
+
+def dateline(issue, previous=None):
+    content = f'<time datetime="{issue.day}">{issue.day}</time>'
+    if previous:
+        content += f'<a href="{previous.url}">← 上一期　{previous.zh}</a>'
+    return f'<div class="issue-date">{content}</div>'
+
+
+def navigation(links):
+    return '<nav class="issue-links" aria-label="期刊导航">' + ''.join(links) + '</nav>'
+
 
 
 def build(data, out):
@@ -80,40 +135,44 @@ def build(data, out):
     head, tail = before.split('<body><main>')
     masthead = tail.strip()
     footer = '</main>' + after.split('</main>', 1)[1]
-    today, _, _, latest = issues[0]
-    def stamp(day):
-        return f'<p class="issue-date"><time datetime="{day}">{day}</time></p>'
-    (out / 'index.html').write_text(before + START + '\n' + stamp(today) + latest + '\n' + END + after)
+    latest = issues[0]
+    previous = issues[1] if len(issues) > 1 else None
+    all_link = f'<a href="{ARCHIVE}index.html">全部 {len(issues)} 期 / All issues →</a>'
+    permalink = f'<a href="{latest.url}">本期链接 / Permalink</a>'
+    feature = dateline(latest, previous) + latest.html + navigation([permalink, all_link])
+    if previous:
+        feature += (
+            '<section class="recent"><h2>近期文章 / Recent issues</h2>'
+            + listing(issues[1:6]) + '</section>'
+        )
+    (out / 'index.html').write_text(before + START + '\n' + feature + '\n' + END + after, encoding='utf-8')
+
     def page(path, title, body):
         dest = out / path
         dest.parent.mkdir(parents=True, exist_ok=True)
-        depth = len(Path(path).parts) - 1
-        meta = head.replace('<title>小题大作 · Minor Matters</title>', f'<base href="{"../" * depth}">\n<title>{title} · 小题大作</title>')
-        dest.write_text(meta + '<body><main>' + masthead + body + footer)
-    home_link = '<a href="index.html">首页</a>'
-    hub = '<a href="archive/index.html">档案</a>'
-    archive_link = f'<a href="{ARCHIVE}index.html">小题大作往期</a>'
-    def crumb(items):
-        return '<nav class="breadcrumb" aria-label="当前位置">' + ' / '.join(items) + '</nav>'
-    page('archive/index.html', '档案', crumb([home_link, '档案']) +
-         '<h2 class="archive-heading">档案 / Archive</h2><section class="archive-section"><h3>' +
-         archive_link + '</h3><span class="archive-count">中英双语小刊 · ' + str(len(issues)) + ' 期</span></section>')
-    body = [crumb([home_link, hub, '小题大作往期']), '<h2 class="archive-heading">小题大作往期</h2>',
-            stamp(today), latest, f'<nav class="issue-links"><a href="{ARCHIVE}{today}.html">本期独立链接</a></nav>']
-    for month, group in groupby(issues, key=lambda item: item[0][:7]):
-        body.append(f'<section class="month"><h3>{month[:4]} 年 {int(month[5:])} 月</h3><ul>')
-        for day, zh, en, _ in group:
-            body.append(f'<li><time datetime="{day}">{day}</time><a href="{ARCHIVE}{day}.html">{zh}<small lang="en">{en}</small></a></li>')
-        body.append('</ul></section>')
-    page(ARCHIVE + 'index.html', '小题大作往期', ''.join(body))
-    for i, (day, zh, _, article) in enumerate(issues):
-        links = [archive_link]
+        base = '../' * (len(Path(path).parts) - 1)
+        meta = head.replace('<title>小题大作 · Minor Matters</title>',
+                            f'<base href="{base}">\n<title>{title} · 小题大作</title>')
+        dest.write_text(meta + '<body><main>' + masthead + body + footer, encoding='utf-8')
+
+    index = archive_index(issues)
+    count = f'<span class="archive-count">共 {len(issues)} 期</span>'
+    page('archive/index.html', '档案',
+         '<h2 class="archive-heading">档案 / Archive</h2>'
+         f'<div class="series"><a href="{ARCHIVE}index.html">小题大作 · Minor Matters</a>{count}</div>'
+         + index)
+    page(ARCHIVE + 'index.html', '小题大作往期',
+         f'<h2 class="archive-heading">小题大作往期 {count}</h2>' + index)
+    for i, issue in enumerate(issues):
+        links = []
         if i + 1 < len(issues):
-            links.append(f'<a href="{ARCHIVE}{issues[i+1][0]}.html">上一期</a>')
+            older = issues[i + 1]
+            links.append(f'<a href="{older.url}">← 上一期　{older.zh}</a>')
+        links.append(all_link)
         if i:
-            links.append(f'<a href="{ARCHIVE}{issues[i-1][0]}.html">下一期</a>')
-        page(ARCHIVE + day + '.html', zh, crumb([home_link, hub, archive_link]) +
-             stamp(day) + article + '<nav class="issue-links">' + ''.join(links) + '</nav>')
+            newer = issues[i - 1]
+            links.append(f'<a href="{newer.url}">下一期　{newer.zh} →</a>')
+        page(issue.url, issue.zh, dateline(issue) + issue.html + navigation(links))
 
 
 if __name__ == '__main__':
