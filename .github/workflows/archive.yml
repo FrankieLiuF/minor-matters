@@ -1,0 +1,58 @@
+name: Publish journal archive
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * *'
+  workflow_dispatch:
+
+concurrency:
+  group: minor-matters-pages
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Read the data branch or initialize it with the first issue
+        shell: bash
+        run: |
+          set -euo pipefail
+          records="$RUNNER_TEMP/journal-data"
+          if [[ -n "$(git ls-remote --heads origin refs/heads/data)" ]]; then
+            git fetch --depth=1 origin refs/heads/data
+            git worktree add --detach "$records" FETCH_HEAD
+          else
+            git worktree add --detach "$records" HEAD
+            git -C "$records" switch --orphan journal-data-init
+            mkdir -p "$records/daily"
+            cp daily/*.html "$records/daily/"
+            git -C "$records" add daily/
+            git -C "$records" -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Archive the founding issue'
+            git -C "$records" push origin HEAD:refs/heads/data
+          fi
+      - name: Build homepage, monthly listings and permanent issue pages
+        run: python3 scripts/build_archive.py "$RUNNER_TEMP/journal-data/daily" "$RUNNER_TEMP/journal-site"
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/journal-site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
