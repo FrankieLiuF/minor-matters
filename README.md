@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-12 · 这座钟的十二点怎么跑到底下去了？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-12.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/a6f910d409d335db191883fa15e1c327a89d50ec)
+最新一期　[2026-12-13 · 老枞水仙的“水仙”是花吗？武夷肉桂的“肉桂”是香料吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-13.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/5c0692e2fcf4fd0314021830e50dad465503b1d1)
 <!-- latest:end -->
 
 ## 阅读往期
