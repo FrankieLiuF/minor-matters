@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-13 · 老枞水仙的“水仙”是花吗？武夷肉桂的“肉桂”是香料吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-13.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/5cbf49979e5989745df5e77d06c79a3c1c327b36)
+最新一期　[2026-12-14 · 双子座流星雨，真是从双子座飞来的吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-14.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/eef4750b1d0e12626dd492bf06e5b5840f460cfd)
 <!-- latest:end -->
 
 ## 阅读往期
