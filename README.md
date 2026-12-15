@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-14 · 双子座流星雨，真是从双子座飞来的吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-14.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/953d50c43d38581a284dbf10e17c6450cc8c55c2)
+最新一期　[2026-12-15 · 把一座城市拉成一条直线，出门会更方便吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-15.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/f250434afa66d53cebf85ddca430693ef72ef7e6)
 <!-- latest:end -->
 
 ## 阅读往期
