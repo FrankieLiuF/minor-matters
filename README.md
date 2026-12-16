@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-15 · 把一座城市拉成一条直线，出门会更方便吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-15.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/f250434afa66d53cebf85ddca430693ef72ef7e6)
+最新一期　[2026-12-16 · 《傲慢与偏见》的扉页上，怎么印着另一本书的名字？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-16.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/3b7e578c67476a1ad3010fec62661cb3f5def0c6)
 <!-- latest:end -->
 
 ## 阅读往期
