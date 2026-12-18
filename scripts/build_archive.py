@@ -8,6 +8,7 @@ from itertools import groupby
 from pathlib import Path
 import re
 import shutil
+import explore
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = 'archive/minor-matters/'
@@ -118,6 +119,7 @@ def build(data, out):
     if not issues:
         raise ValueError(f'No dated issues in {data}')
     home = (ROOT / 'index.html').read_text(encoding='utf-8')
+    home = home.replace('</head>', explore.HEAD + '</head>').replace('</nav>', explore.NAV + '</nav>', 1)
     before, rest = home.split(START)
     _, after = rest.split(END)
     shutil.copytree(ROOT / 'assets', out / 'assets')
@@ -134,27 +136,36 @@ def build(data, out):
                 shutil.copy2(section, dest)
     head, tail = before.split('<body><main>')
     masthead = tail.strip()
+    after = after.replace('<footer>', '<footer><a href="feed.xml">订阅 / RSS</a>', 1)
     footer = '</main>' + after.split('</main>', 1)[1]
     latest = issues[0]
     previous = issues[1] if len(issues) > 1 else None
     all_link = f'<a href="{ARCHIVE}index.html">全部 {len(issues)} 期 / All issues →</a>'
     permalink = f'<a href="{latest.url}">本期链接 / Permalink</a>'
-    feature = dateline(latest, previous) + latest.html + navigation([permalink, all_link])
+    modes = ('<div id="modes" class="tools" hidden role="group" aria-label="正文语言 / Reading mode">'
+             '<button data-mode="both">对照 / Both</button><button data-mode="zh">中文</button>'
+             '<button data-mode="en">English</button></div>')
+    feature = dateline(latest, previous) + modes + latest.html + navigation([permalink, all_link])
     if previous:
         feature += (
             '<section class="recent"><h2>近期文章 / Recent issues</h2>'
             + listing(issues[1:6]) + '</section>'
         )
-    (out / 'index.html').write_text(before + START + '\n' + feature + '\n' + END + after, encoding='utf-8')
+    home_head = before.replace('</head>', explore.metadata('', latest.zh, latest) + '</head>')
+    (out / 'index.html').write_text(home_head + START + '\n' + feature + '\n' + END + after, encoding='utf-8')
 
-    def page(path, title, body):
+    def page(path, title, body, issue=None):
         dest = out / path
         dest.parent.mkdir(parents=True, exist_ok=True)
         base = '../' * (len(Path(path).parts) - 1)
         meta = head.replace('<title>小题大作 · Minor Matters</title>',
                             f'<base href="{base}">\n<title>{title} · 小题大作</title>')
+        meta = meta.replace('</head>', explore.metadata(path, title, issue) + '</head>')
         dest.write_text(meta + '<body><main>' + masthead + body + footer, encoding='utf-8')
 
+    explore.export(out, issues)
+    page('timeline.html', '同一时代 · Across time', explore.timeline())
+    page('thoughts.html', '提问墙 · Thought Bubble', explore.THOUGHTS)
     index = archive_index(issues)
     count = f'<span class="archive-count">共 {len(issues)} 期</span>'
     page('archive/index.html', '档案',
@@ -172,7 +183,7 @@ def build(data, out):
         if i:
             newer = issues[i - 1]
             links.append(f'<a href="{newer.url}">下一期　{newer.zh} →</a>')
-        page(issue.url, issue.zh, dateline(issue) + issue.html + navigation(links))
+        page(issue.url, issue.zh, dateline(issue) + modes + issue.html + navigation(links), issue)
 
 
 if __name__ == '__main__':
