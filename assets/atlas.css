@@ -1,0 +1,82 @@
+body:has(.atlas),body:has(#pool){background:linear-gradient(162deg,#e1eff1,#f9f6ec 52%,#e8e5d9)}
+body:has(.atlas) main,body:has(#pool) main{width:min(1440px,95%)}
+body:has(.atlas) header,body:has(#pool) header{padding:12px 0 0}
+body:has(.atlas) h1,body:has(#pool) h1{font-size:2.25rem}
+body:has(.atlas) .cn-title,body:has(#pool) .cn-title{font-size:.85rem;margin:0 0 8px}
+.atlasbar,.atlasbar>div,.key,#floatbar{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.atlasbar{padding:10px 0}
+.atlasbar h2{font:normal 1.55rem var(--serif);margin:0}
+.atlasbar i{color:var(--sub)}
+.atlas button,.atlas select,#floatbar button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.atlasbar button,#floatbar button{border:1px solid var(--rule);border-radius:2rem;padding:.35rem .85rem}
+.atlasbar button:disabled{opacity:.35;cursor:default}
+.atlasbar select{font-size:1.2rem}
+.ocean{background:radial-gradient(ellipse at 55% 33%,#245969,#103743 78%);border:4px double #90acaa;overflow:hidden}
+.earth{position:relative;width:min(100%,110vh);margin:auto}
+.earth img{display:block;width:100%;height:auto}
+.earth:before,.earth:after{position:absolute;color:#c8dedc;letter-spacing:.16em;font:italic clamp(.5rem,1vw,.85rem) Georgia;opacity:.82}
+.earth:before{content:"PACIFIC";left:6%;top:51%}
+.earth:after{content:"INDIAN OCEAN";left:61%;top:62%}
+.atlas .pin,#places button{--dot:#bd492e}
+.atlas .pin:nth-of-type(2),#places button:nth-child(2){--dot:#19776b}
+.atlas .pin:nth-of-type(3),#places button:nth-child(3){--dot:#58468d}
+.atlas .pin{position:absolute;padding:0;width:32px;height:32px;transform:translate(-50%,-50%);border-radius:50%;z-index:2}
+.pin:after,#places small:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--dot)}
+.pin:after{display:block;margin:auto;border:2px solid white;box-shadow:0 0 0 5px color-mix(in srgb,var(--dot) 35%,transparent)}
+.pin[aria-pressed=true]{z-index:3}
+.pin[aria-pressed=true]:after{box-shadow:0 0 0 6px #ffffff77,0 0 0 12px #ffffff30}
+#place{pointer-events:none;position:absolute;transform:translate(-50%,calc(-100% - 20px));background:#fff8e8;color:#142f39;padding:.3em .7em;border-radius:3px;font:600 clamp(.66rem,1.1vw,.91rem) var(--sans);box-shadow:0 2px 8px #0d293845;z-index:4;white-space:nowrap}
+#place.lower{transform:translate(-50%,22px)}
+.scrub{padding:12px 0 4px}
+#time{display:block;width:100%;accent-color:#ae462d;margin:0;cursor:ew-resize}
+#ticks{display:flex;justify-content:space-between;overflow:auto;scrollbar-width:thin}
+#ticks button{font: .85rem var(--sans);padding:.45rem .3rem;white-space:nowrap}
+#ticks button[aria-pressed=true]{background:var(--ink);color:white;border-radius:.3rem}
+#places{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:10px}
+#places button{border-top:2px solid var(--dot);text-align:left;padding:.6rem;line-height:1.5}
+#places button[aria-pressed=true]{background:#fffc}
+#places small{display:block;font: .78rem var(--sans);margin-bottom:.3em}
+#places small:before{margin-right:.6em}
+.key{font: .74rem/1.5 var(--sans);color:var(--sub);padding:10px 0}
+.key a,#poolStatus a{text-decoration:underline}
+body:has(#pool) .desk{margin:1.4rem auto;text-align:center}
+#floatbar{justify-content:center;font:.86rem var(--sans)}
+#poolStatus{font:.88rem/1.6 var(--sans);min-height:1.6em}
+#question{max-width:760px;margin:2rem auto;text-align:left}
+#pool{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(195px,100%),1fr));gap:36px 12px;justify-items:center;align-items:center;padding:30px 0 46px}
+#pool>a,#pool>button{--tint:#83c2cf;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;box-sizing:border-box;width:min(94%,250px);aspect-ratio:1;padding:0;border-radius:50%;border:1px solid #ffffffde;color:var(--ink);font:1.14rem/1.4 var(--serif);text-align:center;text-decoration:none;cursor:pointer;background:radial-gradient(ellipse 17% 7% at 29% 17%,#fff9,transparent),radial-gradient(circle at 40% 35%,#fff9 10%,#ffffff32 55%,var(--tint) 95%);box-shadow:inset 5px 6px 14px #fff9,inset -6px -12px 26px color-mix(in srgb,var(--tint) 60%,transparent),0 13px 30px #18436918;animation:float 7s ease-in-out var(--offset) infinite alternate}
+#pool>:nth-child(5n+2){--tint:#e8ac8e;width:min(86%,224px);animation-duration:5s}
+#pool>:nth-child(5n+3){--tint:#b3a4dd;animation-duration:8s}
+#pool>:nth-child(5n+4){--tint:#7bc5aa;width:min(89%,230px);animation-duration:6s}
+#pool>:nth-child(5n){--tint:#e7c270}
+#pool>*>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;width:76%;overflow-wrap:anywhere}
+#pool small{font-size:.68rem;margin-bottom:.4rem}
+#pool>.drawn,#pool>*:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
+#pool>*:hover,#pool>*:focus,#pool.still>*,#pool>.drawn{animation-play-state:paused}
+@keyframes float{from{transform:translate(-4px,-15px)}to{transform:translate(5px,16px)}}
+@media(prefers-reduced-motion:reduce){#pool>*{animation:none!important}}
+@media(max-width:760px){
+.atlasbar h2{font-size:1.1rem}.atlasbar select{font-size:1rem}
+.atlasbar>div{width:100%}
+#places{grid-template-columns:1fr 1fr;gap:4px;font-size:.9rem}
+#places button:first-child{grid-column:1/-1}
+#pool{grid-template-columns:repeat(2,1fr);gap:34px 4px}
+#pool>a,#pool>button{font-size:clamp(.79rem,3.3vw,1rem)}
+#pool small{font-size:.6rem}
+#pool>:last-child:nth-child(odd){grid-column:1/-1;width:min(48%,195px)}
+#ticks button{padding:.65em}
+.earth:after{display:none}
+}
+#pool>*.drawn{color:var(--ink)}
+#pool>*>span{max-height:4.2em}
+#pool>*.drawn small{color:var(--sub)}
+#pool>*.drawn{background:radial-gradient(circle at 40% 35%,#fff 10%,#ffffff88 55%,var(--tint) 95%)}
+#pool.still>*{animation-play-state:paused}
+.earth .pin.near{transform:translate(-50%,calc(-50% - 31px))}
+.earth .pin.near:before{content:'';position:absolute;top:22px;left:15px;width:1px;height:25px;background:#58468d}
+@media(max-width:760px){
+.earth .pin.near{transform:translate(-50%,calc(-50% + 31px))}
+.earth .pin.near:before{top:-15px}
+#place.lower{transform:translate(-50%,44px)}
+#place{font-size:.61rem}
+}

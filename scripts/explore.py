@@ -8,6 +8,8 @@ NAV = '''<a href="thoughts.html">提问 / Thought Bubble</a>
 <a href="timeline.html">同一时代 / Timeline</a>'''
 HEAD = '''<link rel="stylesheet" href="assets/explore.css">
 <link rel="alternate" type="application/rss+xml" title="Minor Matters" href="feed.xml">
+<link rel="stylesheet" href="assets/atlas.css">
+<script defer src="assets/atlas.js"></script>
 <script defer src="assets/explore.js"></script>'''
 
 # Dates are editorial snapshots, not boundaries of the periods shown.
@@ -29,11 +31,27 @@ ROWS = [
 (1876,'1876','贝尔取得美国电话专利 / Bell patents the telephone in the US','清 · 光绪 / Qing · Guangxu','维多利亚时期 / Victorian era','https://guides.loc.gov/chronicling-america-telephone-invention'),
 (1889,'1889','巴黎埃菲尔铁塔落成 / Eiffel Tower inaugurated','清 · 光绪 / Qing · Guangxu','维多利亚时期 / Victorian era','https://www.toureiffel.paris/en/news/events/eiffel-tower-celebrates-its-125th-anniversary-online'),
 (1903,'1903','莱特兄弟实现动力飞行 / Wright brothers fly at Kill Devil Hills','清 · 光绪 / Qing · Guangxu','爱德华七世在位 / Edward VII','https://www.loc.gov/exhibits/dreamofflight/dream-overview.html'),
-(1945,'1945','联合国成立 / United Nations founded','中华民国时期 / Republic of China','第二次世界大战结束 / End of WWII','https://www.un.org/about-us'),
+(1945,'1945','联合国成立 / United Nations founded','中华民国时期 / Republic of China','第二次世界大战结束 / End of WWII','https://www.un.org/en/about-us/un-charter'),
 (1969,'1969','阿波罗 11 号登月 / Apollo 11 lands on the Moon','中华人民共和国 / People’s Republic of China','伊丽莎白二世在位 / Elizabeth II','https://www.nasa.gov/mission/apollo-11/'),
 (1989,'1989','欧洲核子研究中心诞生万维网构想 / Web proposed at CERN','中华人民共和国 / People’s Republic of China','伊丽莎白二世在位 / Elizabeth II','https://home.cern/science/computing/the-birth-of-the-web'),
 (2026,'2026','联合国国际草原和牧民年 / International Year of Rangelands and Pastoralists','中华人民共和国 / People’s Republic of China','查尔斯三世在位 / Charles III','https://digitallibrary.un.org/record/3965711/files/A_RES_76_253-EN.pdf')
 ]
+
+ATLAS = '''<section class="atlas" hidden aria-label="历史地图 / Historical map">
+<div class="atlasbar"><h2>同一时代 <i>Across time</i></h2>
+<div><button id="prev" aria-label="上个时间点 / Previous">←</button>
+<select id="when" aria-label="选择年份 / Year"></select>
+<button id="next" aria-label="下个时间点 / Next">→</button></div></div>
+<div class="ocean"><div class="earth"><img src="assets/atlas.svg" width="1440" height="720" alt="世界海陆轮廓 / World coastlines">
+<button class="pin"></button><button class="pin"></button><button class="pin"></button>
+<span id="place"></span></div></div>
+<div class="scrub"><input id="time" type="range" min="0" value="0" step="1" aria-label="拖动切换年代 / Explore dates">
+<div id="ticks"></div></div>
+<div id="places" aria-live="polite"></div>
+<div class="key"><a id="evidence" target="_blank" rel="noopener noreferrer">事件出处 / Source ↗</a>
+<span>地点示意 · 现代海岸线 · 年份间距不等比例 / Selected locations, modern coasts, uneven intervals</span>
+<a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a></div>
+</section>'''
 
 def timeline():
     related = {1805:'2026-12-18', 1903:'2026-12-17'}
@@ -42,11 +60,11 @@ def timeline():
         period = sum(year >= boundary for boundary in [1, 1500, 1900])
         read = (f'<a class="more" href="archive/minor-matters/{related[year]}.html">读本刊 / Read →</a>'
                 if year in related else '')
-        lines.append(f'''<li data-period="{period}"><b>{label}</b>
+        lines.append(f'''<li data-year="{year}" data-period="{period}"><b>{label}</b>
         <div><small>世界 / World</small><a href="{url}" target="_blank" rel="noopener noreferrer">{event} ↗</a>{read}</div>
         <div><small>中国 / China</small>{cn}</div><div><small>不列颠 / Britain</small>{uk}</div></li>''')
-    return '''<section class="desk"><small>3000 BCE — 2026 CE</small>
-    <h2>同一时代 <i>Across time</i></h2>
+    return ATLAS + '''<section class="desk"><small>3000 BCE — 2026 CE</small>
+    <h2>年代对照 <i>Chronology</i></h2>
     <p>巨石阵刚挖出第一圈壕沟时，长江下游已有良渚文化。沿着年份往下读，横向比较各地。<br>
     <span lang="en">Follow five millennia down the page. Read across to compare places.</span></p>
     <p class="note">选取历史切片，行距不代表时长。早期地名指今天的地域，分期可能重叠。点世界事件查看出处。<br>Selected snapshots, not to scale. Early labels refer to regions. Follow event links for sources.</p>
@@ -65,6 +83,11 @@ def timeline():
 THOUGHTS = f'''<section class="desk"><small>READERS’ QUESTIONS　 /　读者来信</small>
 <h2>提问墙 <i>Thought Bubble</i></h2>
 <p>最近，有什么小事让你好奇？<br><span lang="en">What little thing have you been wondering about?</span></p>
+<div id="floatbar"><button type="button" hidden id="pause">暂停漂浮 / Pause</button>
+<button hidden id="pick">抽一个问题 / Draw one</button>
+<a href="thoughts.html#idea">＋ 我要提问 / Ask</a></div>
+<p id="poolStatus" role="status">候选问题 / Shortlist</p>
+<div id="pool"></div>
 <form id="question" action="{REPO}/issues/new" method="get" target="_blank" rel="noopener">
 <label for="idea">写下你的问题 / Your question</label>
 <input id="idea" required maxlength="120" placeholder="例如，乐谱为什么用五条线？" autocomplete="off">
@@ -74,10 +97,9 @@ Sign in to GitHub and keep the prefix. Questions and usernames are public once s
 <a href="{REPO}/issues/new?title=%5BThought%20Bubble%5D%20" id="manual">公开提问 / Submit ↗</a></form>
 <h3>候选问题 / Shortlist</h3>
 <p class="note">编辑审核后上墙。抽取只作参考，不会改变排期。<br>Reviewed suggestions only. Drawing a question does not schedule it.</p>
-<div class="tools"><button hidden id="pick">抽一个问题 / Draw one</button>
+<div class="tools">
 <a href="{REPO}/issues?q=is%3Aissue%20in%3Atitle%20%22Thought%20Bubble%22">全部公开投稿 / All submissions ↗</a></div>
-<p id="poolStatus" role="status">可通过上方链接查看投稿。 / See submissions above.</p>
-<div id="pool"></div></section>'''
+</section>'''
 
 def metadata(path, title, issue=None):
     url = SITE + path

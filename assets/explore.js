@@ -48,6 +48,40 @@
   const pool = document.querySelector('#pool');
   const status = document.querySelector('#poolStatus');
   const pick = document.querySelector('#pick');
+  const pause = document.querySelector('#pause');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  pause.hidden = still;
+  pause.onclick = () => {
+    const stopped = pool.classList.toggle('still');
+    pause.textContent = stopped ? '继续漂浮 / Resume' : '暂停漂浮 / Pause';
+  };
+  function bubble(title, id) {
+    const a = document.createElement(id ? 'a' : 'button');
+    if (id) a.href = 'https://github.com/FrankieLiuF/minor-matters/issues/' + id;
+    else a.type = 'button';
+    const tag = document.createElement('small');
+    tag.textContent = id ? '#' + id : '示例 · Example';
+    const q = document.createElement('span');
+    q.textContent = title;
+    a.append(tag,q);
+    a.title = title;
+    a.style.setProperty('--offset',(-pool.children.length*2.71)+'s');
+    a.onclick = e => {
+      e.preventDefault();
+      status.textContent = title + ' ';
+      if (id) {
+        const link = document.createElement('a');
+        link.href = a.href;
+        link.textContent = '查看投稿 / Read ↗';
+        status.append(link);
+      }
+      for (const node of pool.children) node.classList.toggle('drawn',node === a);
+    };
+    pool.append(a);
+  }
+  function examples() {
+    ['乐谱为什么用五条线？','Why are ship windows round?','古人怎么给冰块过夏？','Why do books have margins?','为什么信封里会有花纹？'].forEach(q=>bubble(q));
+  }
   async function load() {
     const questions = new Map();
     for (let page = 1; ; page++) {
@@ -62,20 +96,15 @@
       }
       if (data.length < 100) break;
     }
-    for (const [title,id] of questions) {
-      const a = document.createElement('a');
-      a.textContent = title;
-      a.href = 'https://github.com/FrankieLiuF/minor-matters/issues/' + id;
-      pool.append(a);
-    }
-    status.textContent = questions.size ? questions.size + ' 个候选 / Shortlisted' : '还没有入选的问题。 / No shortlisted questions yet.';
+    for (const [title,id] of questions) bubble(title,id);
+    if (!questions.size) examples();
+    status.textContent = questions.size ? questions.size + ' 个候选 · 点气泡读完整问题 / Tap a bubble' : '暂无入选投稿，以下为示例。 / Examples only';
     pick.hidden = !questions.size;
     pick.onclick = () => {
-      const a = pool.children[Math.floor(Math.random()*questions.size)];
-      for (const node of pool.children) node.classList.toggle('drawn',node === a);
-      status.textContent = '本次抽到 / Drawn · ' + a.textContent;
+      pool.children[Math.floor(Math.random()*questions.size)].click();
+      status.prepend('本次抽到 / Drawn · ');
     };
   }
   status.textContent = '载入中 / Loading…';
-  load().catch(() => status.textContent = '暂时无法载入，请查看全部公开投稿。 / Unable to load. See all submissions above.');
+  load().catch(() => { examples(); status.textContent = '投稿暂时无法载入，以下为示例。 / Offline · Examples only'; });
 })();
