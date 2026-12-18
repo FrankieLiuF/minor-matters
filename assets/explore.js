@@ -80,7 +80,7 @@
     pool.append(a);
   }
   function examples() {
-    ['乐谱为什么用五条线？','Why are ship windows round?','古人怎么给冰块过夏？','Why do books have margins?','为什么信封里会有花纹？'].forEach(q=>bubble(q));
+    ['怎么破解“缸中之脑”？','如何从宗教层面说服一位物理学家信服？'].forEach(q=>bubble(q));
   }
   async function load() {
     const questions = new Map();
