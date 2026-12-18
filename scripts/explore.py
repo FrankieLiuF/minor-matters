@@ -1,12 +1,15 @@
 """Static companion pages and discovery metadata for Minor Matters."""
 from html import escape, unescape
 from urllib.parse import urljoin
+from reading import summary
 
 SITE = 'https://frankieliuf.github.io/minor-matters/'
 REPO = 'https://github.com/FrankieLiuF/minor-matters'
 NAV = '''<a href="thoughts.html">提问 / Thought Bubble</a>
 <a href="timeline.html">同一时代 / Timeline</a>'''
-HEAD = '''<link rel="stylesheet" href="assets/explore.css">
+HEAD = '''<link rel="stylesheet" href="assets/reading.css">
+<script defer src="assets/reading.js"></script>
+<link rel="stylesheet" href="assets/explore.css">
 <link rel="alternate" type="application/rss+xml" title="Minor Matters" href="feed.xml">
 <link rel="stylesheet" href="assets/atlas.css">
 <script defer src="assets/atlas.js"></script>
@@ -103,7 +106,7 @@ Sign in to GitHub and keep the prefix. Questions and usernames are public once s
 
 def metadata(path, title, issue=None):
     url = SITE + path
-    desc = (issue.en + ' · ' + issue.zh if issue else
+    desc = (escape(summary(issue)) if issue else
             title + ' · 每天，弄明白一件小事。One small question, every day.')
     kind = 'article' if issue else 'website'
     image = ''
@@ -126,7 +129,7 @@ def export(out, issues):
         paths.append(issue.url)
         url = SITE + issue.url
         items.append(f'<item><title>{issue.zh} · {issue.en}</title><link>{url}</link>'
-                     f'<guid>{url}</guid><description>{issue.day} · {issue.en}</description></item>')
+                     f'<guid>{url}</guid><description>{issue.day} · {escape(summary(issue))}</description></item>')
     urls = ''.join(f'<url><loc>{SITE}{path}</loc></url>' for path in paths)
     (out/'sitemap.xml').write_text(f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{urls}</urlset>',encoding='utf-8')
     (out/'feed.xml').write_text(f'<rss version="2.0"><channel><title>小题大作 · Minor Matters</title>'

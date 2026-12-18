@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import shutil
 import explore
+import reading
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHIVE = 'archive/minor-matters/'
@@ -76,14 +77,18 @@ def read_issue(path):
     return Issue(day.isoformat(), escape(zh), escape(en), html, escape(title.cover))
 
 
-def listing(issues):
+def listing(issues, searchable=False):
     rows = []
     for issue in issues:
         thumbnail = ''
         if issue.cover:
             thumbnail = f'<img loading="lazy" alt="" src="{issue.cover}" referrerpolicy="no-referrer">'
+        attributes = ''
+        if searchable:
+            body = reading.plain(issue.html.split('<section class="sources"')[0])
+            attributes = f' data-topic="{escape(reading.category(issue))}" data-search="{escape(body)}"'
         rows.append(
-            f'<li><a href="{issue.url}">'
+            f'<li{attributes}><a href="{issue.url}">'
             f'<time datetime="{issue.day}">{issue.day}</time>'
             f'<span>{issue.zh}<small lang="en">{issue.en}</small></span>'
             f'{thumbnail}</a></li>'
@@ -97,7 +102,7 @@ def archive_index(issues):
         year, number = month.split('-')
         sections.append(
             f'<section class="month"><h3>{year} 年 {int(number)} 月</h3>'
-            f'{listing(group)}</section>'
+            f'{listing(group, searchable=True)}</section>'
         )
     return ''.join(sections)
 
@@ -160,13 +165,14 @@ def build(data, out):
         base = '../' * (len(Path(path).parts) - 1)
         meta = head.replace('<title>小题大作 · Minor Matters</title>',
                             f'<base href="{base}">\n<title>{title} · 小题大作</title>')
-        meta = meta.replace('</head>', explore.metadata(path, title, issue) + '</head>')
+        schema = reading.schema(issue, explore.SITE) if issue else ''
+        meta = meta.replace('</head>', explore.metadata(path, title, issue) + schema + '</head>')
         dest.write_text(meta + '<body><main>' + masthead + body + footer, encoding='utf-8')
 
     explore.export(out, issues)
     page('timeline.html', '同一时代 · Across time', explore.timeline())
     page('thoughts.html', '提问墙 · Thought Bubble', explore.THOUGHTS)
-    index = archive_index(issues)
+    index = reading.archive_tools(issues) + archive_index(issues)
     count = f'<span class="archive-count">共 {len(issues)} 期</span>'
     page('archive/index.html', '档案',
          '<h2 class="archive-heading">档案 / Archive</h2>'
@@ -183,7 +189,7 @@ def build(data, out):
         if i:
             newer = issues[i - 1]
             links.append(f'<a href="{newer.url}">下一期　{newer.zh} →</a>')
-        page(issue.url, issue.zh, dateline(issue) + modes + issue.html + navigation(links), issue)
+        page(issue.url, issue.zh, dateline(issue) + modes + issue.html + navigation(links) + reading.suggestions(issue, issues), issue)
 
 
 if __name__ == '__main__':
