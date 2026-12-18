@@ -10,7 +10,7 @@ HEAD = '''<link rel="stylesheet" href="assets/explore.css">
 <link rel="alternate" type="application/rss+xml" title="Minor Matters" href="feed.xml">
 <link rel="stylesheet" href="assets/atlas.css">
 <script defer src="assets/atlas.js"></script>
-<script defer src="assets/explore.js"></script>'''
+<script defer src="assets/explore.js?v=1d26314"></script>'''
 
 # Dates are editorial snapshots, not boundaries of the periods shown.
 ROWS = [
@@ -90,7 +90,7 @@ THOUGHTS = f'''<section class="desk"><small>READERS’ QUESTIONS　 /　读者�
 <div id="pool"></div>
 <form id="question" action="{REPO}/issues/new" method="get" target="_blank" rel="noopener">
 <label for="idea">写下你的问题 / Your question</label>
-<input id="idea" required maxlength="120" placeholder="例如，乐谱为什么用五条线？" autocomplete="off">
+<input id="idea" required maxlength="120" placeholder="写下一个你想弄明白的问题…" autocomplete="off">
 <p class="note">下一步登录 GitHub，在标题中保留 [Thought Bubble]，确认后公开发布。请勿填写个人信息。<br>
 Sign in to GitHub and keep the prefix. Questions and usernames are public once submitted. Leave out private details.</p>
 <button type="submit" hidden>去 GitHub 确认 / Review on GitHub ↗</button>
