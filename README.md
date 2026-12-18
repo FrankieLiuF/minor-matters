@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-17 · 莱特兄弟都在照片里，谁按了快门？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-17.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/975dca3fe58cb28f2cb2ddb6cab051d9254ab46a)
+最新一期　[2026-12-18 · 纳尔逊只说了九个词，怎么升了十二次旗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-18.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/d5c5b591e54f75d90ca9b01b1d34715e50d1acdb)
 <!-- latest:end -->
 
 ## 阅读往期
