@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-19 · 《圣诞颂歌》的插图，怎么上色比印出来还贵？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-19.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/c60c89caa6f9b5405625e2b8ce50a4725f4ff43e)
+最新一期　[2026-12-20 · 伦敦街头的小绿屋，为什么能买茶却不能进去坐？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-20.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/b2b9bc5d96af8030ff8055f018ecb90686fb8eaf)
 <!-- latest:end -->
 
 ## 阅读往期
