@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-20 · 伦敦街头的小绿屋，为什么能买茶却不能进去坐？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-20.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/b2b9bc5d96af8030ff8055f018ecb90686fb8eaf)
+最新一期　[2026-12-21 · 灰尘是因为灰色，才叫灰尘的吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-21.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/0346404807138878bffb7f0e46b5bc09bfe84b64)
 <!-- latest:end -->
 
 ## 阅读往期
