@@ -119,6 +119,10 @@ def navigation(links):
 
 
 
+def view_script(key):
+    return f'<script defer src="assets/views.js" data-page="{escape(key)}"></script>'
+
+
 def build(data, out):
     issues = [read_issue(p) for p in sorted(data.glob('*.html'), reverse=True)]
     if not issues:
@@ -156,7 +160,7 @@ def build(data, out):
             '<section class="recent"><h2>近期文章 / Recent issues</h2>'
             + listing(issues[1:6]) + '</section>'
         )
-    home_head = before.replace('</head>', explore.metadata('', latest.zh, latest) + '</head>')
+    home_head = before.replace('</head>', explore.metadata('', latest.zh, latest) + view_script(latest.day) + '</head>')
     (out / 'index.html').write_text(home_head + START + '\n' + feature + '\n' + END + after, encoding='utf-8')
 
     def page(path, title, body, issue=None):
@@ -166,7 +170,12 @@ def build(data, out):
         meta = head.replace('<title>小题大作 · Minor Matters</title>',
                             f'<base href="{base}">\n<title>{title} · 小题大作</title>')
         schema = reading.schema(issue, explore.SITE) if issue else ''
-        meta = meta.replace('</head>', explore.metadata(path, title, issue) + schema + '</head>')
+        key = issue.day if issue else {
+            'timeline.html': 'timeline', 'thoughts.html': 'thoughts',
+            'archive/index.html': 'archive', ARCHIVE + 'index.html': 'archive',
+        }[path]
+        meta = meta.replace('</head>', explore.metadata(path, title, issue) + schema
+                            + view_script(key) + '</head>')
         dest.write_text(meta + '<body><main>' + masthead + body + footer, encoding='utf-8')
 
     explore.export(out, issues)

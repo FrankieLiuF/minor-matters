@@ -1,0 +1,16 @@
+{
+  "name": "minor-matters-views",
+  "main": "worker.js",
+  "compatibility_date": "2026-05-01",
+  "workers_dev": true,
+  "vars": { "SITE_ORIGIN": "https://frankieliuf.github.io" },
+  "ratelimits": [
+    { "name": "LIMIT", "namespace_id": "731052", "simple": { "limit": 30, "period": 60 } }
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "minor-matters-views"
+    }
+  ]
+}

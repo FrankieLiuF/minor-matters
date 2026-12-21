@@ -147,3 +147,10 @@ footer{padding:16px 0 32px;color:var(--sub)}
   .response-bar button { font-size: .76rem; padding: 7px 9px; }
   .response-bar [lang=en] { display: block; font-size: .7rem; }
 }
+
+/* Shared article and site page views */
+.view-count{display:inline-flex;align-items:center;gap:.38em;white-space:nowrap;color:var(--sub);font:400 .78rem/1.6 var(--sans);letter-spacing:0;vertical-align:middle}
+.view-count svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.6}
+.view-count b{font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}
+h2 .view-count{margin-inline-start:1em}
+footer:has(.view-count){flex-wrap:wrap}
