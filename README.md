@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-21 · 灰尘是因为灰色，才叫灰尘的吗？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-21.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/0346404807138878bffb7f0e46b5bc09bfe84b64)
+最新一期　[2026-12-22 · 一个孩子，怎么认出了“前世”的东西？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-22.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/10863f4242df4f8aa1cfb59b0fe6b237176d0ff2)
 <!-- latest:end -->
 
 ## 阅读往期
