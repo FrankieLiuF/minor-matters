@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-23 · 圣诞礼盒里的贺卡，怎么只字不提圣诞？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-23.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/d5eb27071774cfe93d4e3653fb7fecb50fc42f40)
+最新一期　[2026-12-24 · 阿波罗 8 号绕月飞到第四圈，怎么才看见“地出”？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-24.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/e971668a2a028ead6d36ce6376873af753142443)
 <!-- latest:end -->
 
 ## 阅读往期
