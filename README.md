@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-24 · 阿波罗 8 号绕月飞到第四圈，怎么才看见“地出”？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-24.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/e971668a2a028ead6d36ce6376873af753142443)
+最新一期　[2026-12-25 · 英国圣诞馅饼叫 mince pie，肉去哪儿了？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-25.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/7e0ed3fed806a6ba338dac4c1489187f8e88fe46)
 <!-- latest:end -->
 
 ## 阅读往期
