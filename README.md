@@ -7,7 +7,7 @@ Frankie 的中英双语小刊，每期从一个日常小问题说起。创刊号
 [阅读《小题大作》](https://frankieliuf.github.io/minor-matters/)
 
 <!-- latest:start -->
-最新一期　[2026-12-25 · 英国圣诞馅饼叫 mince pie，肉去哪儿了？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-25.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/7e0ed3fed806a6ba338dac4c1489187f8e88fe46)
+最新一期　[2026-12-26 · 华夫饼为什么偏偏要做成网格状？](https://frankieliuf.github.io/minor-matters/archive/minor-matters/2026-12-26.html)　[稿件版本](https://github.com/FrankieLiuF/minor-matters/commit/6c1ef58cbe0ca93f8aab5f9887aefe744f694643)
 <!-- latest:end -->
 
 ## 阅读往期
